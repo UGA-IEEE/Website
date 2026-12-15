@@ -763,10 +763,6 @@ export const gallery2627Sections = [
         alt: "Students work on laptops during the resume workshop",
       },
       {
-        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_3731.jpg",
-        alt: "An attendee points at another attendee’s laptop screen",
-      },
-      {
         src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_37041.jpg",
         alt: "Workshop attendees face the front of the classroom with laptops open",
       },

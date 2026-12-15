@@ -14,27 +14,32 @@ import {
   alumniYearOptions,
   execBoardMembers,
   fycMembers,
-  gallery2526Sections,
-  mentorMenteeSections,
-  microMouseMembers,
+  galleryYears,
   micromouseGalleryImages,
   programEventSections,
   programFycSections,
   programMicromouseSections,
   programMentorshipSections,
   programRccSections,
-  technicalLeads,
+  staffMembersByYear,
 } from "./data/siteContent";
 
 const DEFAULT_ROUTE = "/";
 
-function getRouteFromHash() {
-  const hashValue = window.location.hash.replace(/^#/, "") || DEFAULT_ROUTE;
-  const [route] = hashValue.split("?");
-  return route || DEFAULT_ROUTE;
+function getPageFromHash() {
+  const [route, query = ""] = window.location.hash.replace(/^#/, "").split("?");
+  const legacyGallery = route.match(/^\/gallery-(25-26|26-27)$/);
+
+  if (route === "/gallery" || legacyGallery) {
+    const year = legacyGallery?.[1] ?? new URLSearchParams(query).get("year");
+    const gallery = galleryYears.find(({ value }) => value === year) ?? galleryYears[0];
+    return { route: "/gallery", gallery };
+  }
+
+  return { route: route || DEFAULT_ROUTE };
 }
 
-function renderRoute(route) {
+function renderRoute({ route, gallery }) {
   switch (route) {
     case "/exec-board":
       return (
@@ -45,17 +50,7 @@ function renderRoute(route) {
         />
       );
     case "/staff":
-      return (
-        <StaffPage
-          eyebrow="Meet The People Behind UGA IEEE"
-          title="Staff"
-          execMembers={execBoardMembers}
-          fycMembers={fycMembers}
-          microMouseMembers={microMouseMembers}
-          technicalLeads={technicalLeads}
-          mentorMenteeSections={mentorMenteeSections}
-        />
-      );
+      return <StaffPage membersByYear={staffMembersByYear} />;
     case "/technical-teams":
       return <ProgramsPage
         eyebrow="Programs That Build Community And Experience"
@@ -120,27 +115,20 @@ function renderRoute(route) {
       );
     case "/contact":
       return <ContactPage />;
-    case "/gallery-25-26":
-      return (
-        <GalleryPage
-          eyebrow="'25 - '26"
-          title="UGA IEEE Gallery"
-          images={gallery2526Sections}
-          emptyText=""
-        />
-      );
+    case "/gallery":
+      return <GalleryPage gallery={gallery} />;
     default:
       return <HomePage />;
   }
 }
 
 export default function App() {
-  const [route, setRoute] = useState(getRouteFromHash);
+  const [page, setPage] = useState(getPageFromHash);
 
   // Keep the selected page synchronized with hash navigation.
   useEffect(() => {
     const syncRoute = () => {
-      setRoute(getRouteFromHash());
+      setPage(getPageFromHash());
     };
 
     window.addEventListener("hashchange", syncRoute);
@@ -149,8 +137,8 @@ export default function App() {
 
   return (
     <div className="page">
-      <Header route={route} />
-      {renderRoute(route)}
+      <Header route={page.route} galleryYear={page.gallery?.value} />
+      {renderRoute(page)}
       <Footer />
     </div>
   );

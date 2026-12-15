@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { galleryYears, groupMeInviteUrl } from "../data/siteContent";
 
 const navigationLinks = [
   { href: "#/alumni", label: "Alumni", route: "/alumni" },
@@ -11,10 +12,6 @@ const homeSectionLinks = [
   { href: "#/?section=join-us", label: "How To Join" },
   { href: "#/?section=sponsorships", label: "Sponsorships" },
   { href: "#/?section=donations", label: "Donations" },
-];
-
-const galleryLinks = [
-  { href: "#/gallery-25-26", label: "'25 - '26" },
 ];
 
 const staffLinks = [
@@ -50,9 +47,14 @@ const socialLinks = [
     label: "LinkedIn",
     icon: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/branding/linkedinLogo.png",
   },
+  {
+    href: groupMeInviteUrl,
+    label: "GroupMe",
+    icon: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/branding/groupme-icon-white-logo-groupme-app-transparent-background-free-png.png",
+  },
 ];
 
-export default function Header({ route }) {
+export default function Header({ route, galleryYear }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -201,22 +203,23 @@ export default function Header({ route }) {
             type="button"
             className="navDropdownToggle"
             aria-haspopup="true"
-            onClick={() => navigateTo("#/gallery-25-26")}
+            onClick={() => navigateTo("#/gallery")}
             onMouseUp={closeDropdownFocus}
           >
             Gallery
           </button>
-          <div className="navDropdownMenu" aria-label="Gallery years">
-            {galleryLinks.map((link) => (
+          <div className="navDropdownMenu galleryYearMenu" aria-label="Gallery years">
+            {galleryYears.map(({ value, label }) => (
               <a
-                key={link.href}
-                href={link.href}
+                key={value}
+                href={`#/gallery?year=${value}`}
+                aria-current={galleryYear === value ? "page" : undefined}
                 onClick={(event) => {
                   closeDropdownFocus(event);
                   handleNavLinkClick();
                 }}
               >
-                {link.label}
+                {label}
               </a>
             ))}
           </div>

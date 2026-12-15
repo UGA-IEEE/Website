@@ -19,17 +19,13 @@ function getExecPhoto(fileName) {
 
 // Centralized content keeps edits predictable for collaborators updating people,
 // links, or event details without having to dig through page components.
+export const groupMeInviteUrl = "https://groupme.com/join_group/102440624/3bgTHuCl";
+
 export const importantHomeLinks = [
   {
     label: "Join the GroupMe",
-    href: "https://groupme.com/join_group/102440624/3bgTHuCl",
+    href: groupMeInviteUrl,
     description: "Get updates, reminders, and community chat.",
-  },
-
-  {
-  label: "Resume Template",
-  href: "https://outlookuga-my.sharepoint.com/:u:/g/personal/sej83988_uga_edu/IQBBiBKWBNeAT4HJqQPNqQSEAUaBQ10ZMGHtne9QMH2UCRA?e=eHgcAR",
-  description: "This is the resume template for our resume workshop.",
   },
 ];
 
@@ -288,6 +284,171 @@ export const microMouseMembers = [
     linkedin: "https://www.linkedin.com/in/josh-young-496355266/",
   },
 ];
+
+const previousStaffLinkedinUrls = new Map(
+  [...execBoardMembers, ...technicalLeads, ...fycMembers, ...microMouseMembers]
+    .map(({ name, linkedin }) => [name, linkedin]),
+);
+
+function createStaffRoster(positions) {
+  return positions.map(({ role, name, image, linkedin }, index) => ({
+    id: `position-${index}`,
+    role,
+    name,
+    image,
+    linkedin: linkedin ?? previousStaffLinkedinUrls.get(name),
+  }));
+}
+
+export const staffMembersByYear = {
+  "25-26": {
+    execBoard: execBoardMembers,
+    technicalLeads,
+    fyc: fycMembers,
+    microMouse: microMouseMembers,
+  },
+  "26-27": {
+    execBoard: createStaffRoster([
+      {
+        role: "President",
+        name: "Jun Chambers",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Jun.png",
+      },
+      {
+        role: "Vice President",
+        name: "Sidney Johnson",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Sidney.png",
+      },
+      {
+        role: "Engineering Director",
+        name: "Jacob Bennett",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Jacob1.png",
+      },
+      {
+        role: "Outreach Director",
+        name: "Joshua Carter",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Josh2.png",
+      },
+      {
+        role: "Secretary",
+        name: "Mary Magallanes",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Mary1.png",
+      },
+      {
+        role: "First-Year Advisor",
+        name: "Zeeshan Ali",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Zeeshan1.png",
+      },
+      {
+        role: "First-Year Advisor",
+        name: "Anthony Behrend",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/anthony1.png",
+      },
+      {
+        role: "Treasurer",
+        name: "Dillon Thomas",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Dillon2.png",
+      },
+    ]),
+    technicalLeads: createStaffRoster([
+      {
+        role: "Electrical Lead",
+        name: "Gregory Egan",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Greg1.png",
+      },
+      {
+        role: "Embedded Lead",
+        name: "Ese Thaddeus",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/ese1.png",
+      },
+      {
+        role: "Mechanical Lead",
+        name: "Teo Brown",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/teo(1).png",
+      },
+    ]),
+    fyc: createStaffRoster([
+      {
+        name: "Zakariya Adlouni",
+        role: "Computer Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Zak.png?v=3",
+        linkedin: "https://www.linkedin.com/in/zakariya-adlouni/",
+      },
+      {
+        name: "Garrett Hatter",
+        role: "Electrical Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Ty.png",
+        linkedin: "https://www.linkedin.com/in/garretthatter/",
+      },
+      {
+        name: "Ruben Lopez",
+        role: "Electrical Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Ruben.png",
+        linkedin: "https://www.linkedin.com/in/rbnlpz/",
+      },
+      {
+        name: "Milit Patel",
+        role: "Electrical Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/milit.png",
+        linkedin: "https://www.linkedin.com/in/militmpatel/",
+      },
+      {
+        name: "Alexander Peralta",
+        role: "Computer Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Alexander.png",
+        linkedin: "https://www.linkedin.com/in/alex-peralta-94499431b/",
+      },
+      {
+        name: "Ria Rao",
+        role: "Computer Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Ria.png",
+        linkedin: "https://www.linkedin.com/in/ria-rao/",
+      },
+      {
+        name: "Hamza Rashid",
+        role: "Electrical Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/hamza.png",
+        linkedin: "https://www.linkedin.com/in/rashid-hamza/",
+      },
+      {
+        name: "Nishant Saravanan",
+        role: "Electrical Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Nishant.png",
+        linkedin: "https://www.linkedin.com/in/nishant-saravanan-893529302/",
+      },
+      {
+        name: "Jahnavi Singh",
+        role: "Computer Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/jahanvi.png",
+        linkedin: "https://www.linkedin.com/in/jahnavisingh26/",
+      },
+      {
+        name: "Siddharth Sriganesh",
+        role: "Computer Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/sid.png",
+        linkedin: "https://www.linkedin.com/in/siddharth-sriganesh-34a50a344/",
+      },
+      {
+        name: "James Wise",
+        role: "Electrical Engineering",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/james.png",
+        linkedin: "https://www.linkedin.com/in/james-m-wise/",
+      },
+    ]),
+    customComputing: createStaffRoster([
+      {
+        role: "FPGA Lead",
+        name: "Udaya Sashank Maddi",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/udaya2.png",
+      },
+      {
+        role: "FPGA Lead",
+        name: "Praneel Surath",
+        image: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/Exec/26-27/Praneel2.png",
+      },
+    ]),
+  },
+};
 
 export const technicalTeamSections = [
   {
@@ -561,6 +722,107 @@ export const gallery2526Sections = [
       { src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/25_26/Involvement%20Fair/IMG_0021.jpeg?updatedAt=1777033421875", alt: "Omar speaking" },
     ],
   },
+];
+
+export const gallery2627Sections = [
+  {
+    folder: "ACES Electronics Employer Event",
+    images: [
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Aces/IMG_3961.jpg",
+        alt: "Attendees listen to the ACES Electronics presentation from classroom tables",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Aces/IMG_3958.jpg",
+        alt: "A presenter holds a small component while speaking at the front of the classroom",
+      },
+    ],
+  },
+  {
+    folder: "Fast Enterprises Employer Event",
+    images: [
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Fast/IMG_3751.jpg",
+        alt: "A Fast Enterprises presenter speaks beside a projected map of North America",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Fast/IMG_3761.jpg",
+        alt: "Attendees seated at classroom tables during the Fast Enterprises event",
+      },
+    ],
+  },
+  {
+    folder: "LaTeX Resume Workshop",
+    images: [
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_3711.jpg",
+        alt: "A workshop helper leans over to assist two students at a laptop",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_3712.jpg",
+        alt: "Students work on laptops during the resume workshop",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_3731.jpg",
+        alt: "An attendee points at another attendee’s laptop screen",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_37041.jpg",
+        alt: "Workshop attendees face the front of the classroom with laptops open",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Resume/IMG_3708.jpg",
+        alt: "A presenter points to LaTeX source code beside the rendered resume",
+      },
+    ],
+  },
+  {
+    folder: "Burns & McDonnell Employer Event",
+    images: [
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Burns/IMG_3691.jpg",
+        alt: "Students watch the Burns & McDonnell presentation in a full classroom",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Burns/IMG_3688.jpg",
+        alt: "Two presenters stand beside a projected map of the United States",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Burns/IMG_3699.jpg",
+        alt: "An attendee talks with a presenter beside the GroupMe slide",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Burns/IMG_3702.jpg",
+        alt: "Students speak with a presenter in front of the UGA IEEE slide",
+      },
+    ],
+  },
+  {
+    folder: "Fall Kickoff",
+    images: [
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Fall%20Kickoff/IMG_3672.jpg",
+        alt: "Four attendees pose together at the Fall Kickoff",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Fall%20Kickoff/IMG_3668.jpg",
+        alt: "Two attendees seated at a classroom table",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Fall%20Kickoff/IMG_3679.jpg",
+        alt: "Attendees talk in front of the attendance and GroupMe slide",
+      },
+      {
+        src: "https://ik.imagekit.io/f9q7dtbaq/assets_optimized/gallery/26%2027/Fall%20Kickoff/insta3.jpeg",
+        alt: "A presenter speaks beside a group at the front of the room",
+      },
+    ],
+  },
+];
+
+export const galleryYears = [
+  { value: "26-27", label: "'26 - '27", images: gallery2627Sections },
+  { value: "25-26", label: "'25 - '26", images: gallery2526Sections },
 ];
 
 export const calendarEvents = {

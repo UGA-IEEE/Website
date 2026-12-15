@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   calendarEvents,
   gallery2526Sections,
+  gallery2627Sections,
   importantHomeLinks,
 } from "../data/siteContent";
 import {
@@ -11,7 +12,10 @@ import {
   shuffleItems,
 } from "../utils/siteContent";
 
-const homeBackgroundPhotos = flattenGallerySections(gallery2526Sections);
+const homeBackgroundPhotos = flattenGallerySections([
+  ...gallery2526Sections,
+  ...gallery2627Sections,
+]);
 
 function getCurrentMonthStart() {
   const now = new Date();

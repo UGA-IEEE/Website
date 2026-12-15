@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { galleryYears } from "../data/siteContent";
 
-export default function GalleryPage({ eyebrow, title, images, emptyText }) {
+export default function GalleryPage({ gallery }) {
+  const { value: selectedYear, images } = gallery;
   const [activeIndex, setActiveIndex] = useState(null);
 
   const allImages = useMemo(
@@ -8,8 +10,8 @@ export default function GalleryPage({ eyebrow, title, images, emptyText }) {
     [images]
   );
 
-  const isOpen = activeIndex !== null;
-  const current = isOpen ? allImages[activeIndex] : null;
+  const current = activeIndex === null ? null : allImages[activeIndex];
+  const isOpen = Boolean(current);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const prev = useCallback(() => setActiveIndex((i) => (i - 1 + allImages.length) % allImages.length), [allImages.length]);
@@ -23,9 +25,11 @@ export default function GalleryPage({ eyebrow, title, images, emptyText }) {
       else if (e.key === "ArrowRight") next();
     };
     document.addEventListener("keydown", onKey);
+    window.addEventListener("hashchange", close);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("hashchange", close);
       document.body.style.overflow = "";
     };
   }, [isOpen, close, prev, next]);
@@ -36,8 +40,22 @@ export default function GalleryPage({ eyebrow, title, images, emptyText }) {
     <main className="contentPage">
       <section className="gallerySection" aria-labelledby="gallery-title">
         <div className="galleryIntro">
-          <p className="execBoardEyebrow">{eyebrow}</p>
-          <h2 id="gallery-title">{title}</h2>
+          <div className="yearToggle" role="group" aria-label="Gallery years">
+            {galleryYears.slice().reverse().map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={selectedYear === value}
+                className={`yearButton${selectedYear === value ? " isActive" : ""}`}
+                onClick={() => {
+                  if (selectedYear !== value) window.location.hash = `/gallery?year=${value}`;
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <h2 id="gallery-title">UGA IEEE Gallery</h2>
         </div>
 
         {images.length ? (
@@ -46,11 +64,11 @@ export default function GalleryPage({ eyebrow, title, images, emptyText }) {
               <section
                 key={section.folder}
                 className="galleryGroup"
-                aria-labelledby={`gallery-group-${section.folder}`}
+                aria-labelledby={`gallery-group-${encodeURIComponent(section.folder)}`}
               >
                 <div className="galleryDivider">
                   <h3
-                    id={`gallery-group-${section.folder}`}
+                    id={`gallery-group-${encodeURIComponent(section.folder)}`}
                     className="galleryDividerLabel"
                   >
                     {section.folder}
@@ -86,7 +104,7 @@ export default function GalleryPage({ eyebrow, title, images, emptyText }) {
             ))}
           </div>
         ) : (
-          <p className="galleryEmpty">{emptyText}</p>
+          <p className="galleryEmpty">Photos coming soon.</p>
         )}
       </section>
 

@@ -1,6 +1,29 @@
 import { useEffect, useState } from "react";
 import LinkedinIcon from "../components/LinkedinIcon";
 
+function MemberHeading({ profile }) {
+  return (
+    <div className="memberHeading">
+      <h3>{profile.name ?? "To be announced"}</h3>
+      {profile.linkedin ? (
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${profile.name} LinkedIn`}
+          className="memberLinkedin"
+        >
+          <LinkedinIcon />
+        </a>
+      ) : (
+        <span className="memberLinkedinPlaceholder">
+          <LinkedinIcon />
+        </span>
+      )}
+    </div>
+  );
+}
+
 function MemberGrid({
   members = [],
   showRoles = true,
@@ -17,45 +40,27 @@ function MemberGrid({
       }`}
     >
       {members.map((member) => (
-        <article key={member.name} className="memberCard">
+        <article key={member.id ?? member.name} className="memberCard">
           {!hidePortraits ? (
             <div className="memberPortrait">
-              <img
-                src={member.image}
-                alt={member.name}
-                className="memberImage"
-                loading="lazy"
-                decoding="async"
-                sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 25vw"
-              />
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="memberImage"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 25vw"
+                />
+              ) : null}
             </div>
           ) : null}
 
-          <div className="memberHeading">
-            <h3>{member.name}</h3>
-            <a
-              href={member.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${member.name} LinkedIn`}
-              className="memberLinkedin"
-            >
-              <LinkedinIcon />
-            </a>
-          </div>
+          <MemberHeading profile={member} />
 
           {showRoles && member.role ? <p className="memberRole">{member.role}</p> : null}
         </article>
       ))}
-    </div>
-  );
-}
-
-function ComingSoonCard({ label }) {
-  return (
-    <div className="programCard">
-      <h3>Coming soon</h3>
-      <p>We&apos;re building out the {label} section and will share more details here soon.</p>
     </div>
   );
 }
@@ -68,13 +73,9 @@ function UnavailableYearCard({ label }) {
   );
 }
 
-export default function StaffPage({
-  execMembers,
-  fycMembers,
-  microMouseMembers,
-  technicalLeads,
-}) {
-  const [selectedYear, setSelectedYear] = useState("25-26");
+export default function StaffPage({ membersByYear }) {
+  const [selectedYear, setSelectedYear] = useState("26-27");
+  const members = membersByYear[selectedYear];
 
   useEffect(() => {
     const scrollToStaffSection = () => {
@@ -110,12 +111,12 @@ export default function StaffPage({
         aria-labelledby="staff-exec-title"
       >
         <div className="staffSectionInner">
-          <div className="staffYearToggle" role="tablist" aria-label="Staff years">
+          <div className="yearToggle" role="tablist" aria-label="Staff years">
             <button
               type="button"
               role="tab"
               aria-selected={selectedYear === "25-26"}
-              className={`staffYearButton ${
+              className={`yearButton ${
                 selectedYear === "25-26" ? "isActive" : ""
               }`}
               onClick={() => setSelectedYear("25-26")}
@@ -126,7 +127,7 @@ export default function StaffPage({
               type="button"
               role="tab"
               aria-selected={selectedYear === "26-27"}
-              className={`staffYearButton ${
+              className={`yearButton ${
                 selectedYear === "26-27" ? "isActive" : ""
               }`}
               onClick={() => setSelectedYear("26-27")}
@@ -137,11 +138,7 @@ export default function StaffPage({
           <div className="programIntro programIntroLeft">
             <h2 id="staff-exec-title">Executive Board</h2>
           </div>
-          {selectedYear === "25-26" ? (
-            <MemberGrid members={execMembers} />
-          ) : (
-            <ComingSoonCard label="Executive Board" />
-          )}
+          <MemberGrid members={members.execBoard} />
         </div>
       </section>
 
@@ -154,11 +151,7 @@ export default function StaffPage({
           <div className="programIntro programIntroLeft">
             <h2 id="staff-technical-title">Technical Leads</h2>
           </div>
-          {selectedYear === "25-26" ? (
-            <MemberGrid members={technicalLeads} centerLastRowOfThree />
-          ) : (
-            <ComingSoonCard label="Technical Leads" />
-          )}
+          <MemberGrid members={members.technicalLeads} centerLastRowOfThree />
         </div>
       </section>
 
@@ -171,11 +164,7 @@ export default function StaffPage({
           <div className="programIntro programIntroLeft">
             <h2 id="staff-fyc-title">First-Year Council</h2>
           </div>
-          {selectedYear === "25-26" ? (
-            <MemberGrid members={fycMembers} centerLastRowOfThree />
-          ) : (
-            <ComingSoonCard label="First-Year Council" />
-          )}
+          <MemberGrid members={members.fyc} centerLastRowOfThree />
         </div>
       </section>
 
@@ -188,14 +177,13 @@ export default function StaffPage({
           <div className="programIntro programIntroLeft">
             <h2 id="staff-mm-title">MicroMouse</h2>
           </div>
-          {selectedYear === "25-26" ? (
-            <MemberGrid
-              members={microMouseMembers}
-              centerLastRowOfTwo
-              hidePortraits
-            />
+          {members.microMouse ? (
+            <MemberGrid members={members.microMouse} centerLastRowOfTwo hidePortraits />
           ) : (
-            <ComingSoonCard label="MicroMouse" />
+            <div className="programCard">
+              <h3>Coming soon</h3>
+              <p>This section will contain the members of our MicroMouse competition team.</p>
+            </div>
           )}
         </div>
       </section>
@@ -209,10 +197,10 @@ export default function StaffPage({
           <div className="programIntro programIntroLeft">
             <h2 id="staff-custom-computing-title">Custom Computing</h2>
           </div>
-          {selectedYear === "25-26" ? (
-            <UnavailableYearCard label="Custom Computing" />
+          {members.customComputing ? (
+            <MemberGrid members={members.customComputing} centerLastRowOfTwo />
           ) : (
-            <ComingSoonCard label="Custom Computing" />
+            <UnavailableYearCard label="Custom Computing" />
           )}
         </div>
       </section>
